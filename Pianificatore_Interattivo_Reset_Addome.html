@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pianificatore Reset Addome & Ricomposizione (52 Anni)</title>
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --secondary: #2e5b88;
+    --accent: #10b981;
+    --bg: #f3f6fa;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background-color: var(--bg); color: var(--text); margin: 0; padding: 16px; }
+  .container { max-width: 720px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 20px; border-radius: 14px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(30,58,95,0.15); }
+  header h1 { margin: 0 0 6px 0; font-size: 1.35rem; }
+  header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn { flex: 1; min-width: 110px; padding: 12px 10px; border: 2px solid var(--border); background: var(--card); border-radius: 10px; font-weight: 600; cursor: pointer; color: var(--text); transition: all 0.2s; text-align: center; }
+  .tab-btn.active { border-color: var(--primary); background: var(--primary); color: white; }
+  .dashboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-card { background: var(--card); padding: 14px; border-radius: 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+  .stat-val { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+  .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+  .progress-wrap { background: #e5e7eb; height: 8px; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .progress-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease, background-color 0.3s ease; }
+  .meal-card { background: var(--card); padding: 16px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+  .meal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .meal-title { font-weight: 700; color: var(--primary); font-size: 1.02rem; }
+  .meal-time { font-size: 0.8rem; background: #eef2ff; color: var(--secondary); padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+  select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; background: #f8fafc; color: var(--text); margin-bottom: 8px; }
+  .meal-details { font-size: 0.88rem; color: #374151; background: #f9fafb; padding: 10px; border-radius: 8px; border-left: 3px solid var(--accent); line-height: 1.4; }
+  .extras { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .extra-toggle { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; }
+  .extra-toggle input { width: 18px; height: 18px; accent-color: var(--primary); }
+  .workout-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px; border-radius: 12px; margin-top: 16px; }
+  .workout-box h3 { margin: 0 0 8px 0; font-size: 1rem; color: var(--primary); }
+  .workout-box ul { margin: 0; padding-left: 18px; font-size: 0.9rem; line-height: 1.5; }
+  .checklist { margin-top: 16px; background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border); }
+  .checklist h3 { margin: 0 0 10px 0; font-size: 1rem; color: var(--primary); }
+  .check-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.9rem; }
+  .footer-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 20px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Pianificatore Giornaliero — Reset Addome</h1>
+    <p>Profilo: 52 anni • 167 cm • 73,3 kg • Allenamento ore 17:00–18:00</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="setDayType('palestra', this)">🏋️ Giorno Palestra (17:00)</button>
+    <button class="tab-btn" onclick="setDayType('riposo', this)">🚶 Giorno di Riposo</button>
+    <button class="tab-btn" onclick="setDayType('pizza', this)">🍕 Sabato Pizza</button>
+  </div>
+
+  <div class="dashboard">
+    <div class="stat-card">
+      <div class="stat-val" id="tot-kcal">0</div>
+      <div class="stat-label">Calorie (Target ~1850)</div>
+      <div class="progress-wrap"><div class="progress-bar" id="bar-kcal"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="tot-prot">0 g</div>
+      <div class="stat-label">Proteine (Target ~125g)</div>
+      <div class="progress-wrap"><div class="progress-bar" id="bar-prot"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="tot-carbs">0 g</div>
+      <div class="stat-label">Carboidrati</div>
+      <div class="progress-wrap"><div class="progress-bar" id="bar-carbs"></div></div>
+    </div>
+  </div>
+
+  <div id="meals-container"></div>
+
+  <div class="meal-card">
+    <div class="meal-header">
+      <span class="meal-title">Sfizi & Extra Controllati</span>
+      <span class="meal-time">Opzionale</span>
+    </div>
+    <div class="extras">
+      <label class="extra-toggle">
+        <input type="checkbox" id="chk-choco" onchange="recalc()">
+        <span>🍫 <strong>Cioccolato 99%</strong> (15 g • +90 kcal, +2g prot)</span>
+      </label>
+      <label class="extra-toggle">
+        <input type="checkbox" id="chk-guinness" onchange="recalc()">
+        <span>🍺 <strong>Birra Guinness</strong> (1 pinta media • +195 kcal, +2g prot)</span>
+      </label>
+    </div>
+    <div id="extra-warning" style="display:none; color:#b91c1c; font-size:0.83rem; margin-top:8px; font-weight:600;">
+      ⚠️ Attenzione: evitare di abbinare Birra Guinness e Pizza nella stessa serata per non gonfiare l'addome.
+    </div>
+  </div>
+
+  <div class="workout-box" id="workout-info"></div>
+
+  <div class="checklist">
+    <h3>Checklist Quotidiana Anti-Gonfiore</h3>
+    <label class="check-item"><input type="checkbox" id="c1" onchange="saveChecks()"> 4 serie × 15-20" Vacuum addominale al mattino a digiuno</label>
+    <label class="check-item"><input type="checkbox" id="c2" onchange="saveChecks()"> 8.000 – 10.000 passi giornalieri (zero tapis roulant/vogatore per ginocchia)</label>
+    <label class="check-item"><input type="checkbox" id="c3" onchange="saveChecks()"> Almeno 2 litri di acqua naturale (no acqua gassata)</label>
+  </div>
+
+  <div class="footer-note">
+    Salva questo file su Google Drive o nella schermata Home del telefono per averlo sempre con te.<br>
+    This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+  </div>
+</div>
+
+<script>
+const DB = {
+  colazione: [
+    { name: "Cappuccino / Latte d'avena + Cornflakes + Yogurt Greco", kcal: 360, prot: 24, carbs: 46, desc: "200 ml latte d'avena senza zuccheri (o latte senza lattosio) + caffè + 40 g cornflakes classici + 150 g yogurt greco 0%." },
+    { name: "Pancake Proteici (Albume, Uovo e Avena)", kcal: 350, prot: 26, carbs: 32, desc: "150 ml albume + 1 uovo intero + 40 g farina d'avena + 50 g frutti di bosco (o 10 g crema mandorle) + caffè." },
+    { name: "Cappuccino / Latte d'avena + Cornflakes + Whey o Uova", kcal: 370, prot: 25, carbs: 42, desc: "200 ml latte d'avena + caffè + 40 g cornflakes + 20 g proteine Whey (oppure 2 uova strapazzate)." }
+  ],
+  pranzo: {
+    palestra: [
+      { name: "Mensa Aziendale: 1/2 Primo + Secondo Magro + Verdure", kcal: 520, prot: 40, carbs: 45, desc: "Mezza porzione riso o pasta semplice + 160 g pollo/tacchino/pesce + verdure cotte (no pane, no olio extra)." },
+      { name: "Piatto Veloce: Bowl Riso Basmati, Pollo e Zucchine", kcal: 530, prot: 38, carbs: 50, desc: "150 g riso basmati già pronto + 150 g petto di pollo grigliato + zucchine + 1 cucchiaino olio EVO." },
+      { name: "Piatto Veloce: Piadina Integrale e Tacchino/Bresaola", kcal: 490, prot: 32, carbs: 48, desc: "1 piadina integrale + 110 g fesa di tacchino o bresaola + rucola + 1 cucchiaino olio EVO." }
+    ],
+    riposo: [
+      { name: "Mensa Aziendale: 1 Primo Integrale + Secondo + Verdure", kcal: 620, prot: 42, carbs: 65, desc: "1 porzione pasta integrale o riso con verdure + secondo magro (carne/pesce/uova) + contorno." },
+      { name: "Piatto Veloce: Patate Lesse, Sgombro/Tonno e Finocchi", kcal: 540, prot: 36, carbs: 45, desc: "200 g patate lesse + 120 g sgombro o tonno al naturale + finocchi/cetrioli + 1 cucchiaio olio EVO." },
+      { name: "Piatto Veloce: Piadina Integrale e Tacchino/Bresaola", kcal: 490, prot: 32, carbs: 48, desc: "1 piadina integrale + 110 g fesa di tacchino o bresaola + rucola + 1 cucchiaino olio EVO." }
+    ],
+    pizza: [
+      { name: "Pranzo Leggero di Compenso (Zero Carboidrati)", kcal: 350, prot: 44, carbs: 8, desc: "200 g petto di pollo, pesce magro o tonno al naturale + 200 g verdure cotte + 1 cucchiaino olio EVO." }
+    ]
+  },
+  spuntino: {
+    palestra: [
+      { name: "Pre-Workout (ore 16:00): Yogurt Greco 0% + Banana", kcal: 200, prot: 16, carbs: 30, desc: "150 g yogurt greco 0% + 1 banana media ben matura (60-75 min prima della palestra)." },
+      { name: "Pre-Workout (ore 16:00): Gallette + Bresaola/Tacchino", kcal: 210, prot: 20, carbs: 26, desc: "3-4 gallette di riso o mais + 60 g bresaola o fesa di tacchino arrosto." },
+      { name: "Pre-Workout (ore 16:00): Pane Tostato, Marmellata + Whey", kcal: 240, prot: 22, carbs: 32, desc: "2 fette pane bauletto tostato + 15 g marmellata senza zuccheri + 25 g proteine Whey in acqua." }
+    ],
+    riposo: [
+      { name: "Pomeriggio: Yogurt Greco 0% + Kiwi o Frutti di Bosco", kcal: 150, prot: 15, carbs: 16, desc: "150 g yogurt greco 0% + 1 kiwi oppure 150 g frutti di bosco." },
+      { name: "Pomeriggio: Affettato Magro + 10 g Mandorle", kcal: 165, prot: 18, carbs: 3, desc: "60 g fesa di tacchino o bresaola + 10 g mandorle o noci." }
+    ],
+    pizza: [
+      { name: "Pomeriggio Leggero: Yogurt Greco 0%", kcal: 90, prot: 15, carbs: 6, desc: "150 g yogurt greco 0% bianco (tieni spazio per la pizza serale)." }
+    ]
+  },
+  cena: {
+    palestra: [
+      { name: "Post-Workout (ore 20:00): Riso Basmati + Pesce/Pollo", kcal: 560, prot: 48, carbs: 52, desc: "60 g riso basmati (peso crudo) + 200 g pesce magro o pollo + zucchine/finocchi + 1 cucchiaino olio EVO." },
+      { name: "Post-Workout (ore 20:00): Patate al Forno + Merluzzo/Carne", kcal: 520, prot: 46, carbs: 42, desc: "200 g patate lesse o al forno + 200 g merluzzo/orata o carne magra + verdure cotte + 1 cucchiaino olio EVO." }
+    ],
+    riposo: [
+      { name: "Cena Sgonfiante (Zero Carbo): Pesce/Carne Magra + Verdure", kcal: 420, prot: 44, carbs: 8, desc: "200 g orata, branzino o petto di pollo/tacchino + 200 g verdure cotte leggere + 1 cucchiaio olio EVO." },
+      { name: "Cena Omega-3 (Zero Carbo): Salmone o Sgombro + Verdure", kcal: 510, prot: 42, carbs: 8, desc: "200 g salmone o sgombro al forno + 200 g zucchine/spinaci + 1 cucchiaino olio EVO." }
+    ],
+    pizza: [
+      { name: "Sabato Sera: 1 Pizza Semplice + Acqua Naturale", kcal: 880, prot: 36, carbs: 115, desc: "Margherita (meglio con bufala o meno mozzarella), Marinara + crudo, oppure Bresaola, rucola e scaglie. Segui con 15 min di passeggiata." }
+    ]
+  }
+};
+
+const WORKOUTS = {
+  palestra: `<h3>🏋️ Scheda Palestra (ore 17:00–18:00) — Rotazione A / B / C</h3>
+    <ul>
+      <li><strong>Giorno A (Spinta & Gambe):</strong> Chest Press 4×8-10 | Leg Press piedi alti 3×10-12 | Lento avanti manubri 3×10 | Alzate laterali 3×12-15 | Tricipiti corda 3×12</li>
+      <li><strong>Giorno B (Tirata & Femorali):</strong> Lat Machine 4×8-10 | Leg Curl 3×10-12 | Pulley basso 3×10 | Aperture posteriori 3×12-15 | Curl manubri 3×10-12 | Dead Bug 3×10/lato</li>
+      <li><strong>Giorno C (Full Body & Postura):</strong> Panca inclinata manubri 3×10 | Rematore manubrio 3×10/lato | Mezzi stacchi rumeni 3×10-12 | Face Pull 3×15 | Plank 3×30-40"</li>
+    </ul>`,
+  riposo: `<h3>🚶 Attività Giorno di Riposo</h3>
+    <ul>
+      <li><strong>Camminata all'aperto:</strong> 8.000–10.000 passi totali nella giornata (ottimo fare 15–20 min subito dopo pranzo e cena).</li>
+      <li><strong>Protezione ginocchia:</strong> Evita tapis roulant e vogatore.</li>
+    </ul>`,
+  pizza: `<h3>🍕 Strategia Sabato Pizza</h3>
+    <ul>
+      <li>Non digiunare durante il giorno: mantieni colazione e pranzo proteico leggero.</li>
+      <li>Dopo la pizzeria fai una passeggiata tranquilla di 15–20 minuti per abbassare il picco glicemico.</li>
+      <li>Domenica mattina bevi 2–2,5 litri d'acqua per drenare i liquidi trattenuti dal sale della pizza.</li>
+    </ul>`
+};
+
+let currentDay = 'palestra';
+
+function setDayType(type, btn) {
+  currentDay = type;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMeals();
+}
+
+function renderMeals() {
+  const container = document.getElementById('meals-container');
+  const sections = [
+    { key: 'colazione', label: '1. Colazione', time: '~08:00', list: DB.colazione },
+    { key: 'pranzo', label: '2. Pranzo / Mensa', time: '~13:00', list: DB.pranzo[currentDay] },
+    { key: 'spuntino', label: '3. Spuntino', time: currentDay === 'palestra' ? 'Ore 16:00 (Pre-Workout)' : '~16:30', list: DB.spuntino[currentDay] },
+    { key: 'cena', label: '4. Cena', time: '~20:00', list: DB.cena[currentDay] }
+  ];
+
+  container.innerHTML = sections.map(sec => `
+    <div class="meal-card">
+      <div class="meal-header">
+        <span class="meal-title">${sec.label}</span>
+        <span class="meal-time">${sec.time}</span>
+      </div>
+      <select id="sel-${sec.key}" onchange="updateDesc('${sec.key}'); recalc();">
+        ${sec.list.map((item, idx) => `<option value="${idx}">${item.name} (${item.kcal} kcal • ${item.prot}g prot)</option>`).join('')}
+      </select>
+      <div class="meal-details" id="desc-${sec.key}">${sec.list[0].desc}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('workout-info').innerHTML = WORKOUTS[currentDay];
+  recalc();
+}
+
+function updateDesc(key) {
+  const sel = document.getElementById('sel-' + key);
+  const list = key === 'colazione' ? DB.colazione : DB[key][currentDay];
+  document.getElementById('desc-' + key).innerText = list[sel.value].desc;
+}
+
+function recalc() {
+  let kcal = 0, prot = 0, carbs = 0;
+  ['colazione', 'pranzo', 'spuntino', 'cena'].forEach(key => {
+    const sel = document.getElementById('sel-' + key);
+    const list = key === 'colazione' ? DB.colazione : DB[key][currentDay];
+    const item = list[sel.value];
+    kcal += item.kcal;
+    prot += item.prot;
+    carbs += item.carbs;
+  });
+
+  const hasChoco = document.getElementById('chk-choco').checked;
+  const hasGuinness = document.getElementById('chk-guinness').checked;
+
+  if (hasChoco) { kcal += 90; prot += 2; carbs += 3; }
+  if (hasGuinness) { kcal += 195; prot += 2; carbs += 18; }
+
+  document.getElementById('extra-warning').style.display = (currentDay === 'pizza' && hasGuinness) ? 'block' : 'none';
+
+  document.getElementById('tot-kcal').innerText = kcal + ' kcal';
+  document.getElementById('tot-prot').innerText = prot + ' g';
+  document.getElementById('tot-carbs').innerText = carbs + ' g';
+
+  const barKcal = document.getElementById('bar-kcal');
+  const pctKcal = Math.min(100, Math.round((kcal / 1850) * 100));
+  barKcal.style.width = pctKcal + '%';
+  barKcal.style.backgroundColor = kcal > 2100 ? '#ef4444' : '#10b981';
+
+  const barProt = document.getElementById('bar-prot');
+  barProt.style.width = Math.min(100, Math.round((prot / 125) * 100)) + '%';
+
+  const barCarbs = document.getElementById('bar-carbs');
+  barCarbs.style.width = Math.min(100, Math.round((carbs / 180) * 100)) + '%';
+}
+
+function saveChecks() {
+  ['c1', 'c2', 'c3'].forEach(id => localStorage.setItem(id, document.getElementById(id).checked));
+}
+
+window.onload = () => {
+  ['c1', 'c2', 'c3'].forEach(id => {
+    if (localStorage.getItem(id) === 'true') document.getElementById(id).checked = true;
+  });
+  renderMeals();
+};
+</script>
+</body>
+</html>
