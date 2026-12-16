@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pianificatore Reset Addome & Ricomposizione (52 Anni)</title>
+<title>Reset Addome — Piano Settimanale Flessibile</title>
 <style>
   :root {
     --primary: #1e3a5f;
@@ -16,49 +16,88 @@
     --border: #e5e7eb;
   }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background-color: var(--bg); color: var(--text); margin: 0; padding: 16px; }
-  .container { max-width: 720px; margin: 0 auto; }
-  header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 20px; border-radius: 14px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(30,58,95,0.15); }
-  header h1 { margin: 0 0 6px 0; font-size: 1.35rem; }
-  header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .tab-btn { flex: 1; min-width: 110px; padding: 12px 10px; border: 2px solid var(--border); background: var(--card); border-radius: 10px; font-weight: 600; cursor: pointer; color: var(--text); transition: all 0.2s; text-align: center; }
-  .tab-btn.active { border-color: var(--primary); background: var(--primary); color: white; }
-  .dashboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-  .stat-card { background: var(--card); padding: 14px; border-radius: 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04); border: 1px solid var(--border); }
-  .stat-val { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
-  .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
-  .progress-wrap { background: #e5e7eb; height: 8px; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  body { background-color: var(--bg); color: var(--text); margin: 0; padding: 14px; }
+  .container { max-width: 760px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 18px 20px; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(30,58,95,0.15); }
+  header h1 { margin: 0 0 4px 0; font-size: 1.3rem; }
+  header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+  
+  /* Barra giorni della settimana */
+  .days-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
+  .day-btn { padding: 10px 4px; border: 2px solid var(--border); background: var(--card); border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; color: var(--text); transition: all 0.2s; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .day-btn span.tag { font-size: 0.62rem; font-weight: 700; padding: 2px 5px; border-radius: 4px; text-transform: uppercase; }
+  .tag-gym { background: #dbeafe; color: #1e40af; }
+  .tag-rest { background: #f3f4f6; color: #4b5563; }
+  .tag-pizza { background: #fef3c7; color: #92400e; }
+  .day-btn.active { border-color: var(--primary); background: var(--primary); color: white; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(30,58,95,0.2); }
+  .day-btn.active span.tag { background: rgba(255,255,255,0.22); color: white; }
+
+  /* Selettore Modalità Giornata */
+  .mode-selector-box { background: #ffffff; border: 1px solid var(--border); padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+  .mode-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .mode-top strong { color: var(--primary); font-size: 1.05rem; }
+  .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mode-pill { padding: 9px 6px; border: 2px solid var(--border); background: #f8fafc; border-radius: 8px; font-weight: 600; font-size: 0.84rem; cursor: pointer; text-align: center; color: var(--text); transition: all 0.15s; }
+  .mode-pill.selected { border-color: var(--accent); background: #ecfdf5; color: #065f46; }
+
+  .dashboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card { background: var(--card); padding: 12px; border-radius: 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+  .stat-val { font-size: 1.3rem; font-weight: 700; color: var(--primary); }
+  .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+  .progress-wrap { background: #e5e7eb; height: 7px; border-radius: 99px; overflow: hidden; margin-top: 7px; }
   .progress-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease, background-color 0.3s ease; }
-  .meal-card { background: var(--card); padding: 16px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+
+  .meal-card { background: var(--card); padding: 14px 16px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
   .meal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .meal-title { font-weight: 700; color: var(--primary); font-size: 1.02rem; }
-  .meal-time { font-size: 0.8rem; background: #eef2ff; color: var(--secondary); padding: 3px 8px; border-radius: 6px; font-weight: 600; }
-  select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; background: #f8fafc; color: var(--text); margin-bottom: 8px; }
-  .meal-details { font-size: 0.88rem; color: #374151; background: #f9fafb; padding: 10px; border-radius: 8px; border-left: 3px solid var(--accent); line-height: 1.4; }
-  .extras { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-  .extra-toggle { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; }
+  .meal-title { font-weight: 700; color: var(--primary); font-size: 1rem; }
+  .meal-time { font-size: 0.78rem; background: #eef2ff; color: var(--secondary); padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+  select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.92rem; background: #f8fafc; color: var(--text); margin-bottom: 8px; }
+  .meal-details { font-size: 0.87rem; color: #374151; background: #f9fafb; padding: 10px; border-radius: 8px; border-left: 3px solid var(--accent); line-height: 1.4; }
+
+  .extras { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .extra-toggle { flex: 1; min-width: 210px; display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; font-size: 0.88rem; }
   .extra-toggle input { width: 18px; height: 18px; accent-color: var(--primary); }
-  .workout-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px; border-radius: 12px; margin-top: 16px; }
-  .workout-box h3 { margin: 0 0 8px 0; font-size: 1rem; color: var(--primary); }
-  .workout-box ul { margin: 0; padding-left: 18px; font-size: 0.9rem; line-height: 1.5; }
-  .checklist { margin-top: 16px; background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border); }
-  .checklist h3 { margin: 0 0 10px 0; font-size: 1rem; color: var(--primary); }
-  .check-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.9rem; }
-  .footer-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 20px; line-height: 1.4; }
+
+  .workout-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px 16px; border-radius: 12px; margin-top: 14px; }
+  .workout-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+  .workout-header h3 { margin: 0; font-size: 0.98rem; color: var(--primary); }
+  .scheda-select { width: auto; padding: 6px 10px; font-size: 0.85rem; margin: 0; font-weight: 600; border-color: #93c5fd; background: white; }
+  .workout-box ul { margin: 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.5; }
+
+  .checklist { margin-top: 14px; background: var(--card); padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); }
+  .checklist-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .checklist h3 { margin: 0; font-size: 0.98rem; color: var(--primary); }
+  .reset-btn { background: none; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 8px; font-size: 0.75rem; color: var(--muted); cursor: pointer; }
+  .check-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.88rem; cursor: pointer; }
+  .footer-note { font-size: 0.74rem; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.4; }
+
+  @media (max-width: 520px) {
+    .days-bar { gap: 4px; }
+    .day-btn { padding: 8px 2px; font-size: 0.78rem; }
+    .day-btn span.tag { font-size: 0.56rem; padding: 1px 3px; }
+    .mode-pill { font-size: 0.78rem; padding: 8px 4px; }
+  }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>Pianificatore Giornaliero — Reset Addome</h1>
-    <p>Profilo: 52 anni • 167 cm • 73,3 kg • Allenamento ore 17:00–18:00</p>
+    <h1>Reset Addome & Ricomposizione (52 Anni)</h1>
+    <p>167 cm • 73,3 kg • Scegli liberamente ogni giorno se è Palestra o Riposo</p>
   </header>
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="setDayType('palestra', this)">🏋️ Giorno Palestra (17:00)</button>
-    <button class="tab-btn" onclick="setDayType('riposo', this)">🚶 Giorno di Riposo</button>
-    <button class="tab-btn" onclick="setDayType('pizza', this)">🍕 Sabato Pizza</button>
+  <div class="days-bar" id="days-bar"></div>
+
+  <div class="mode-selector-box">
+    <div class="mode-top">
+      <strong id="selected-day-title">Lunedì</strong>
+      <span style="font-size:0.8rem; color:#6b7280;" id="gym-counter">Palestra: 3/7 giorni</span>
+    </div>
+    <div class="mode-pills">
+      <button class="mode-pill" id="pill-palestra" onclick="changeDayMode('palestra')">🏋️ Palestra (17:00)</button>
+      <button class="mode-pill" id="pill-riposo" onclick="changeDayMode('riposo')">🚶 Giorno Riposo</button>
+      <button class="mode-pill" id="pill-pizza" onclick="changeDayMode('pizza')">🍕 Giorno Pizza</button>
+    </div>
   </div>
 
   <div class="dashboard">
@@ -88,15 +127,15 @@
     </div>
     <div class="extras">
       <label class="extra-toggle">
-        <input type="checkbox" id="chk-choco" onchange="recalc()">
-        <span>🍫 <strong>Cioccolato 99%</strong> (15 g • +90 kcal, +2g prot)</span>
+        <input type="checkbox" id="chk-choco" onchange="saveAndRecalc()">
+        <span>🍫 <strong>Cioccolato 99%</strong> (15 g • +90 kcal)</span>
       </label>
       <label class="extra-toggle">
-        <input type="checkbox" id="chk-guinness" onchange="recalc()">
-        <span>🍺 <strong>Birra Guinness</strong> (1 pinta media • +195 kcal, +2g prot)</span>
+        <input type="checkbox" id="chk-guinness" onchange="saveAndRecalc()">
+        <span>🍺 <strong>Birra Guinness</strong> (1 pinta media • +195 kcal)</span>
       </label>
     </div>
-    <div id="extra-warning" style="display:none; color:#b91c1c; font-size:0.83rem; margin-top:8px; font-weight:600;">
+    <div id="extra-warning" style="display:none; color:#b91c1c; font-size:0.82rem; margin-top:8px; font-weight:600;">
       ⚠️ Attenzione: evitare di abbinare Birra Guinness e Pizza nella stessa serata per non gonfiare l'addome.
     </div>
   </div>
@@ -104,19 +143,32 @@
   <div class="workout-box" id="workout-info"></div>
 
   <div class="checklist">
-    <h3>Checklist Quotidiana Anti-Gonfiore</h3>
-    <label class="check-item"><input type="checkbox" id="c1" onchange="saveChecks()"> 4 serie × 15-20" Vacuum addominale al mattino a digiuno</label>
-    <label class="check-item"><input type="checkbox" id="c2" onchange="saveChecks()"> 8.000 – 10.000 passi giornalieri (zero tapis roulant/vogatore per ginocchia)</label>
-    <label class="check-item"><input type="checkbox" id="c3" onchange="saveChecks()"> Almeno 2 litri di acqua naturale (no acqua gassata)</label>
+    <div class="checklist-header">
+      <h3>Checklist Quotidiana (<span id="chk-day-name"></span>)</h3>
+      <button class="reset-btn" onclick="resetDay()">Ripristina giorno</button>
+    </div>
+    <label class="check-item"><input type="checkbox" id="c1" onchange="saveAndRecalc()"> 4 serie × 15-20" Vacuum addominale al mattino a digiuno</label>
+    <label class="check-item"><input type="checkbox" id="c2" onchange="saveAndRecalc()"> 8.000 – 10.000 passi giornalieri (zero tapis roulant/vogatore per ginocchia)</label>
+    <label class="check-item"><input type="checkbox" id="c3" onchange="saveAndRecalc()"> Almeno 2 litri di acqua naturale (no acqua gassata)</label>
   </div>
 
   <div class="footer-note">
-    Salva questo file su Google Drive o nella schermata Home del telefono per averlo sempre con te.<br>
+    Imposta i tuoi 3 giorni di palestra dove preferisci: l'app adatta pasti, spuntino pre-workout e scheda.<br>
     This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
   </div>
 </div>
 
 <script>
+const DAYS = [
+  { id: 'lun', short: 'LUN', full: 'Lunedì', defaultMode: 'palestra', defaultScheda: 'A' },
+  { id: 'mar', short: 'MAR', full: 'Martedì', defaultMode: 'riposo', defaultScheda: 'A' },
+  { id: 'mer', short: 'MER', full: 'Mercoledì', defaultMode: 'palestra', defaultScheda: 'B' },
+  { id: 'gio', short: 'GIO', full: 'Giovedì', defaultMode: 'riposo', defaultScheda: 'B' },
+  { id: 'ven', short: 'VEN', full: 'Venerdì', defaultMode: 'palestra', defaultScheda: 'C' },
+  { id: 'sab', short: 'SAB', full: 'Sabato', defaultMode: 'pizza', defaultScheda: 'C' },
+  { id: 'dom', short: 'DOM', full: 'Domenica', defaultMode: 'riposo', defaultScheda: 'A' }
+];
+
 const DB = {
   colazione: [
     { name: "Cappuccino / Latte d'avena + Cornflakes + Yogurt Greco", kcal: 360, prot: 24, carbs: 46, desc: "200 ml latte d'avena senza zuccheri (o latte senza lattosio) + caffè + 40 g cornflakes classici + 150 g yogurt greco 0%." },
@@ -131,7 +183,7 @@ const DB = {
     ],
     riposo: [
       { name: "Mensa Aziendale: 1 Primo Integrale + Secondo + Verdure", kcal: 620, prot: 42, carbs: 65, desc: "1 porzione pasta integrale o riso con verdure + secondo magro (carne/pesce/uova) + contorno." },
-      { name: "Piatto Veloce: Patate Lesse, Sgombro/Tonno e Finocchi", kcal: 540, prot: 36, carbs: 45, desc: "200 g patate lesse + 120 g sgombro o tonno al naturale + finocchi/cetrioli + 1 cucchiaio olio EVO." },
+      { name: "Piatto Veloce: Patate al Forno/Lesse, Carne/Pesce e Verdure", kcal: 540, prot: 38, carbs: 45, desc: "200 g patate + 180 g carne alla griglia, sgombro o pesce magro + verdure cotte + 1 cucchiaio olio EVO." },
       { name: "Piatto Veloce: Piadina Integrale e Tacchino/Bresaola", kcal: 490, prot: 32, carbs: 48, desc: "1 piadina integrale + 110 g fesa di tacchino o bresaola + rucola + 1 cucchiaino olio EVO." }
     ],
     pizza: [
@@ -162,77 +214,215 @@ const DB = {
       { name: "Cena Omega-3 (Zero Carbo): Salmone o Sgombro + Verdure", kcal: 510, prot: 42, carbs: 8, desc: "200 g salmone o sgombro al forno + 200 g zucchine/spinaci + 1 cucchiaino olio EVO." }
     ],
     pizza: [
-      { name: "Sabato Sera: 1 Pizza Semplice + Acqua Naturale", kcal: 880, prot: 36, carbs: 115, desc: "Margherita (meglio con bufala o meno mozzarella), Marinara + crudo, oppure Bresaola, rucola e scaglie. Segui con 15 min di passeggiata." }
+      { name: "Sera: 1 Pizza Semplice + Acqua Naturale", kcal: 880, prot: 36, carbs: 115, desc: "Margherita (meglio con bufala o meno mozzarella), Marinara + crudo, oppure Bresaola, rucola e scaglie. Segui con 15 min di passeggiata." }
     ]
   }
 };
 
-const WORKOUTS = {
-  palestra: `<h3>🏋️ Scheda Palestra (ore 17:00–18:00) — Rotazione A / B / C</h3>
-    <ul>
-      <li><strong>Giorno A (Spinta & Gambe):</strong> Chest Press 4×8-10 | Leg Press piedi alti 3×10-12 | Lento avanti manubri 3×10 | Alzate laterali 3×12-15 | Tricipiti corda 3×12</li>
-      <li><strong>Giorno B (Tirata & Femorali):</strong> Lat Machine 4×8-10 | Leg Curl 3×10-12 | Pulley basso 3×10 | Aperture posteriori 3×12-15 | Curl manubri 3×10-12 | Dead Bug 3×10/lato</li>
-      <li><strong>Giorno C (Full Body & Postura):</strong> Panca inclinata manubri 3×10 | Rematore manubrio 3×10/lato | Mezzi stacchi rumeni 3×10-12 | Face Pull 3×15 | Plank 3×30-40"</li>
-    </ul>`,
-  riposo: `<h3>🚶 Attività Giorno di Riposo</h3>
-    <ul>
-      <li><strong>Camminata all'aperto:</strong> 8.000–10.000 passi totali nella giornata (ottimo fare 15–20 min subito dopo pranzo e cena).</li>
-      <li><strong>Protezione ginocchia:</strong> Evita tapis roulant e vogatore.</li>
-    </ul>`,
-  pizza: `<h3>🍕 Strategia Sabato Pizza</h3>
-    <ul>
-      <li>Non digiunare durante il giorno: mantieni colazione e pranzo proteico leggero.</li>
-      <li>Dopo la pizzeria fai una passeggiata tranquilla di 15–20 minuti per abbassare il picco glicemico.</li>
-      <li>Domenica mattina bevi 2–2,5 litri d'acqua per drenare i liquidi trattenuti dal sale della pizza.</li>
-    </ul>`
+const GYM_SCHEDE = {
+  A: `<ul>
+        <li><strong>Riscaldamento (6 min):</strong> Cyclette a resistenza bassa con sellino alto + mobilità spalle.</li>
+        <li><strong>Chest Press (o Panca Piana manubri):</strong> 4 serie × 8–10 ripetizioni (rec. 90-120")</li>
+        <li><strong>Leg Press Orizzontale (piedi alti):</strong> 3 serie × 10–12 ripetizioni (scarica il tendine rotuleo)</li>
+        <li><strong>Lento Avanti con manubri:</strong> 3 serie × 10 ripetizioni | <strong>Alzate Laterali:</strong> 3 serie × 12–15</li>
+        <li><strong>Pushdown Tricipiti con corda:</strong> 3 serie × 12 ripetizioni</li>
+      </ul>`,
+  B: `<ul>
+        <li><strong>Riscaldamento (6 min):</strong> Ellittica leggera senza pendenza + mobilità braccia.</li>
+        <li><strong>Lat Machine avanti:</strong> 4 serie × 8–10 ripetizioni (rec. 90-120")</li>
+        <li><strong>Leg Curl (Femorali):</strong> 3 serie × 10–12 ripetizioni (stabilizza il ginocchio)</li>
+        <li><strong>Pulley Basso:</strong> 3 serie × 10 | <strong>Aperture posteriori:</strong> 3 serie × 12–15</li>
+        <li><strong>Curl manubri:</strong> 3 serie × 10–12 | <strong>Dead Bug a terra:</strong> 3 serie × 10/lato</li>
+      </ul>`,
+  C: `<ul>
+        <li><strong>Riscaldamento (6 min):</strong> Cyclette con sellino alto + mobilità anche e colonna.</li>
+        <li><strong>Panca Inclinata manubri:</strong> 3 serie × 10 | <strong>Rematore manubrio:</strong> 3 serie × 10/lato</li>
+        <li><strong>Mezzi Stacchi Rumeni manubri:</strong> 3 serie × 10–12 (ginocchia semiflesse, schiena neutra)</li>
+        <li><strong>Face Pull cavo alto:</strong> 3 serie × 15 | <strong>Plank sui gomiti:</strong> 3 serie × 30–40"</li>
+      </ul>`
 };
 
-let currentDay = 'palestra';
+const jsDay = new Date().getDay();
+let activeDayIndex = jsDay === 0 ? 6 : jsDay - 1;
 
-function setDayType(type, btn) {
-  currentDay = type;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderMeals();
+function getSavedState(dayObj) {
+  const raw = localStorage.getItem('reset_addome_v2_' + dayObj.id);
+  if (raw) return JSON.parse(raw);
+  return {
+    mode: dayObj.defaultMode,
+    scheda: dayObj.defaultScheda,
+    meals: [0, 0, 0, 0],
+    choco: false,
+    beer: false,
+    checks: [false, false, false]
+  };
 }
 
-function renderMeals() {
+function renderDaysBar() {
+  const bar = document.getElementById('days-bar');
+  let gymCount = 0;
+
+  bar.innerHTML = DAYS.map((d, idx) => {
+    const st = getSavedState(d);
+    if (st.mode === 'palestra') gymCount++;
+    let badgeText = st.mode === 'palestra' ? `Gym ${st.scheda}` : (st.mode === 'pizza' ? 'Pizza' : 'Riposo');
+    let tagClass = st.mode === 'palestra' ? 'tag-gym' : (st.mode === 'pizza' ? 'tag-pizza' : 'tag-rest');
+    return `
+      <button class="day-btn ${idx === activeDayIndex ? 'active' : ''}" onclick="selectDay(${idx})">
+        <span>${d.short}</span>
+        <span class="tag ${tagClass}">${badgeText}</span>
+      </button>
+    `;
+  }).join('');
+
+  document.getElementById('gym-counter').innerText = `Palestra impostata: ${gymCount}/7 giorni (consigliati 3)`;
+}
+
+function selectDay(idx) {
+  activeDayIndex = idx;
+  renderDaysBar();
+  renderCurrentDay();
+}
+
+function changeDayMode(newMode) {
+  const dayObj = DAYS[activeDayIndex];
+  const state = getSavedState(dayObj);
+  state.mode = newMode;
+  state.meals = [0, 0, 0, 0];
+  localStorage.setItem('reset_addome_v2_' + dayObj.id, JSON.stringify(state));
+  renderDaysBar();
+  renderCurrentDay();
+}
+
+function changeScheda(newScheda) {
+  const dayObj = DAYS[activeDayIndex];
+  const state = getSavedState(dayObj);
+  state.scheda = newScheda;
+  localStorage.setItem('reset_addome_v2_' + dayObj.id, JSON.stringify(state));
+  renderDaysBar();
+  renderWorkoutBox(state);
+}
+
+function renderWorkoutBox(state) {
+  const box = document.getElementById('workout-info');
+  if (state.mode === 'palestra') {
+    box.innerHTML = `
+      <div class="workout-header">
+        <h3>🏋️ Scheda Palestra (ore 17:00–18:00)</h3>
+        <select class="scheda-select" onchange="changeScheda(this.value)">
+          <option value="A" ${state.scheda === 'A' ? 'selected' : ''}>Scheda A — Spinta & Gambe</option>
+          <option value="B" ${state.scheda === 'B' ? 'selected' : ''}>Scheda B — Tirata & Femorali</option>
+          <option value="C" ${state.scheda === 'C' ? 'selected' : ''}>Scheda C — Full Body & Postura</option>
+        </select>
+      </div>
+      ${GYM_SCHEDE[state.scheda]}
+    `;
+  } else if (state.mode === 'pizza') {
+    box.innerHTML = `
+      <div class="workout-header"><h3>🍕 Strategia Giorno Pizza</h3></div>
+      <ul>
+        <li><strong>Durante il giorno:</strong> Non digiunare! Mantieni la colazione proteica e il pranzo leggero di compenso.</li>
+        <li><strong>Dopo cena:</strong> Passeggiata rilassante di 15–20 minuti dopo la pizzeria per favorire la digestione.</li>
+        <li><strong>Giorno successivo:</strong> Bevi almeno 2–2,5 litri di acqua naturale per drenare i liquidi.</li>
+      </ul>
+    `;
+  } else {
+    box.innerHTML = `
+      <div class="workout-header"><h3>🚶 Attività Giorno di Riposo</h3></div>
+      <ul>
+        <li><strong>Obiettivo:</strong> 8.000–10.000 passi all'aperto (ottimo fare 15–20 min subito dopo pranzo e cena).</li>
+        <li><strong>Protezione ginocchia:</strong> Zero tapis roulant e zero vogatore.</li>
+      </ul>
+    `;
+  }
+}
+
+function renderCurrentDay() {
+  const dayObj = DAYS[activeDayIndex];
+  const state = getSavedState(dayObj);
+  const dayType = state.mode;
+
+  document.getElementById('selected-day-title').innerText = dayObj.full;
+  document.getElementById('chk-day-name').innerText = dayObj.full;
+
+  document.getElementById('pill-palestra').classList.toggle('selected', dayType === 'palestra');
+  document.getElementById('pill-riposo').classList.toggle('selected', dayType === 'riposo');
+  document.getElementById('pill-pizza').classList.toggle('selected', dayType === 'pizza');
+
   const container = document.getElementById('meals-container');
   const sections = [
-    { key: 'colazione', label: '1. Colazione', time: '~08:00', list: DB.colazione },
-    { key: 'pranzo', label: '2. Pranzo / Mensa', time: '~13:00', list: DB.pranzo[currentDay] },
-    { key: 'spuntino', label: '3. Spuntino', time: currentDay === 'palestra' ? 'Ore 16:00 (Pre-Workout)' : '~16:30', list: DB.spuntino[currentDay] },
-    { key: 'cena', label: '4. Cena', time: '~20:00', list: DB.cena[currentDay] }
+    { key: 'colazione', idx: 0, label: '1. Colazione', time: '~08:00', list: DB.colazione },
+    { key: 'pranzo', idx: 1, label: '2. Pranzo / Mensa', time: '~13:00', list: DB.pranzo[dayType] },
+    { key: 'spuntino', idx: 2, label: '3. Spuntino', time: dayType === 'palestra' ? 'Ore 16:00 (Pre-Workout)' : '~16:30', list: DB.spuntino[dayType] },
+    { key: 'cena', idx: 3, label: '4. Cena', time: '~20:00', list: DB.cena[dayType] }
   ];
 
-  container.innerHTML = sections.map(sec => `
-    <div class="meal-card">
-      <div class="meal-header">
-        <span class="meal-title">${sec.label}</span>
-        <span class="meal-time">${sec.time}</span>
+  container.innerHTML = sections.map(sec => {
+    const selectedIdx = Math.min(state.meals[sec.idx] || 0, sec.list.length - 1);
+    return `
+      <div class="meal-card">
+        <div class="meal-header">
+          <span class="meal-title">${sec.label}</span>
+          <span class="meal-time">${sec.time}</span>
+        </div>
+        <select id="sel-${sec.key}" onchange="updateDesc('${sec.key}'); saveAndRecalc();">
+          ${sec.list.map((item, i) => `<option value="${i}" ${i === selectedIdx ? 'selected' : ''}>${item.name} (${item.kcal} kcal • ${item.prot}g prot)</option>`).join('')}
+        </select>
+        <div class="meal-details" id="desc-${sec.key}">${sec.list[selectedIdx].desc}</div>
       </div>
-      <select id="sel-${sec.key}" onchange="updateDesc('${sec.key}'); recalc();">
-        ${sec.list.map((item, idx) => `<option value="${idx}">${item.name} (${item.kcal} kcal • ${item.prot}g prot)</option>`).join('')}
-      </select>
-      <div class="meal-details" id="desc-${sec.key}">${sec.list[0].desc}</div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
-  document.getElementById('workout-info').innerHTML = WORKOUTS[currentDay];
-  recalc();
+  document.getElementById('chk-choco').checked = state.choco;
+  document.getElementById('chk-guinness').checked = state.beer;
+  document.getElementById('c1').checked = state.checks[0];
+  document.getElementById('c2').checked = state.checks[1];
+  document.getElementById('c3').checked = state.checks[2];
+
+  renderWorkoutBox(state);
+  recalcOnly();
 }
 
 function updateDesc(key) {
+  const dayObj = DAYS[activeDayIndex];
+  const dayType = getSavedState(dayObj).mode;
   const sel = document.getElementById('sel-' + key);
-  const list = key === 'colazione' ? DB.colazione : DB[key][currentDay];
+  const list = key === 'colazione' ? DB.colazione : DB[key][dayType];
   document.getElementById('desc-' + key).innerText = list[sel.value].desc;
 }
 
-function recalc() {
+function saveAndRecalc() {
+  const dayObj = DAYS[activeDayIndex];
+  const prevState = getSavedState(dayObj);
+  const state = {
+    mode: prevState.mode,
+    scheda: prevState.scheda,
+    meals: [
+      parseInt(document.getElementById('sel-colazione').value),
+      parseInt(document.getElementById('sel-pranzo').value),
+      parseInt(document.getElementById('sel-spuntino').value),
+      parseInt(document.getElementById('sel-cena').value)
+    ],
+    choco: document.getElementById('chk-choco').checked,
+    beer: document.getElementById('chk-guinness').checked,
+    checks: [
+      document.getElementById('c1').checked,
+      document.getElementById('c2').checked,
+      document.getElementById('c3').checked
+    ]
+  };
+  localStorage.setItem('reset_addome_v2_' + dayObj.id, JSON.stringify(state));
+  recalcOnly();
+}
+
+function recalcOnly() {
+  const dayObj = DAYS[activeDayIndex];
+  const dayType = getSavedState(dayObj).mode;
   let kcal = 0, prot = 0, carbs = 0;
+
   ['colazione', 'pranzo', 'spuntino', 'cena'].forEach(key => {
     const sel = document.getElementById('sel-' + key);
-    const list = key === 'colazione' ? DB.colazione : DB[key][currentDay];
+    const list = key === 'colazione' ? DB.colazione : DB[key][dayType];
     const item = list[sel.value];
     kcal += item.kcal;
     prot += item.prot;
@@ -245,7 +435,7 @@ function recalc() {
   if (hasChoco) { kcal += 90; prot += 2; carbs += 3; }
   if (hasGuinness) { kcal += 195; prot += 2; carbs += 18; }
 
-  document.getElementById('extra-warning').style.display = (currentDay === 'pizza' && hasGuinness) ? 'block' : 'none';
+  document.getElementById('extra-warning').style.display = (dayType === 'pizza' && hasGuinness) ? 'block' : 'none';
 
   document.getElementById('tot-kcal').innerText = kcal + ' kcal';
   document.getElementById('tot-prot').innerText = prot + ' g';
@@ -263,15 +453,16 @@ function recalc() {
   barCarbs.style.width = Math.min(100, Math.round((carbs / 180) * 100)) + '%';
 }
 
-function saveChecks() {
-  ['c1', 'c2', 'c3'].forEach(id => localStorage.setItem(id, document.getElementById(id).checked));
+function resetDay() {
+  const dayObj = DAYS[activeDayIndex];
+  localStorage.removeItem('reset_addome_v2_' + dayObj.id);
+  renderDaysBar();
+  renderCurrentDay();
 }
 
 window.onload = () => {
-  ['c1', 'c2', 'c3'].forEach(id => {
-    if (localStorage.getItem(id) === 'true') document.getElementById(id).checked = true;
-  });
-  renderMeals();
+  renderDaysBar();
+  renderCurrentDay();
 };
 </script>
 </body>
