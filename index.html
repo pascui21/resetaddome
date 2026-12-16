@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reset Addome — Piano Settimanale Flessibile</title>
+<title>Reset Addome & Ricomposizione P A S C U I</title>
 <style>
   :root {
     --primary: #1e3a5f;
@@ -18,8 +18,8 @@
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background-color: var(--bg); color: var(--text); margin: 0; padding: 14px; }
   .container { max-width: 760px; margin: 0 auto; }
-  header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 18px 20px; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(30,58,95,0.15);text-align: center }
-  header h1 { margin: 0 0 4px 0; font-size: 1.3rem; }
+  header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 18px 20px; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(30,58,95,0.15); text-align: center; }
+  header h1 { margin: 0 0 4px 0; font-size: 1.3rem; letter-spacing: 0.5px; }
   header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
   
   /* Barra giorni della settimana */
@@ -51,7 +51,8 @@
   .meal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .meal-title { font-weight: 700; color: var(--primary); font-size: 1rem; }
   .meal-time { font-size: 0.78rem; background: #eef2ff; color: var(--secondary); padding: 3px 8px; border-radius: 6px; font-weight: 600; }
-  select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.92rem; background: #f8fafc; color: var(--text); margin-bottom: 8px; }
+  select, input[type="date"], input[type="number"], input[type="text"], textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.92rem; background: #f8fafc; color: var(--text); }
+  select { margin-bottom: 8px; }
   .meal-details { font-size: 0.87rem; color: #374151; background: #f9fafb; padding: 10px; border-radius: 8px; border-left: 3px solid var(--accent); line-height: 1.4; }
 
   .extras { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
@@ -69,6 +70,30 @@
   .checklist h3 { margin: 0; font-size: 0.98rem; color: var(--primary); }
   .reset-btn { background: none; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 8px; font-size: 0.75rem; color: var(--muted); cursor: pointer; }
   .check-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.88rem; cursor: pointer; }
+
+  /* Diario Progressi */
+  .diary-section { margin-top: 16px; background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .diary-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+  .diary-header h3 { margin: 0; font-size: 1.05rem; color: var(--primary); }
+  .baseline-badge { font-size: 0.78rem; background: #ecfdf5; color: #065f46; padding: 4px 8px; border-radius: 6px; font-weight: 600; }
+  
+  .diary-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid var(--border); text-align: center; }
+  .d-sum-val { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+  .d-sum-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+
+  .diary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
+  .field-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .save-btn { width: 100%; background: var(--primary); color: white; border: none; padding: 11px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
+  .save-btn:hover { background: var(--secondary); }
+
+  .log-table-wrap { margin-top: 14px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  th { background: #f1f5f9; color: var(--primary); text-align: left; padding: 8px; font-weight: 700; border-bottom: 2px solid #cbd5e1; }
+  td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .del-btn { background: #fee2e2; color: #b91c1c; border: none; border-radius: 5px; padding: 3px 7px; font-size: 0.75rem; cursor: pointer; font-weight: 700; }
+  .diff-pos { color: #059669; font-weight: 700; }
+  .diff-neg { color: #dc2626; font-weight: 700; }
+
   .footer-note { font-size: 0.74rem; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.4; }
 
   @media (max-width: 520px) {
@@ -76,6 +101,7 @@
     .day-btn { padding: 8px 2px; font-size: 0.78rem; }
     .day-btn span.tag { font-size: 0.56rem; padding: 1px 3px; }
     .mode-pill { font-size: 0.78rem; padding: 8px 4px; }
+    .diary-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -152,8 +178,74 @@
     <label class="check-item"><input type="checkbox" id="c3" onchange="saveAndRecalc()"> Almeno 2 litri di acqua naturale (no acqua gassata)</label>
   </div>
 
+  <!-- DIARIO GIORNALIERO & PROGRESSI -->
+  <div class="diary-section">
+    <div class="diary-header">
+      <h3>📓 Diario Giornaliero & Progressi</h3>
+      <span class="baseline-badge">Partenza: 73,3 kg • 96 cm</span>
+    </div>
+
+    <div class="diary-summary">
+      <div>
+        <div class="d-sum-val" id="sum-weight">73,3 kg</div>
+        <div class="d-sum-lbl">Ultimo Peso</div>
+      </div>
+      <div>
+        <div class="d-sum-val" id="sum-waist">96,0 cm</div>
+        <div class="d-sum-lbl">Ultimo Girovita</div>
+      </div>
+      <div>
+        <div class="d-sum-val" id="sum-delta">0,0 cm</div>
+        <div class="d-sum-lbl">Variazione Vita</div>
+      </div>
+    </div>
+
+    <div class="diary-grid">
+      <div class="field-group">
+        <label for="log-date">Data</label>
+        <input type="date" id="log-date">
+      </div>
+      <div class="field-group">
+        <label for="log-tension">Addome / Sensazione</label>
+        <select id="log-tension" style="margin-bottom:0;">
+          <option value="Sgonfio e leggero">Sgonfio e leggero</option>
+          <option value="Nella norma">Nella norma</option>
+          <option value="Leggermente teso">Leggermente teso</option>
+          <option value="Duro e teso">Duro e teso</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="log-weight">Peso (kg) — opzionale</label>
+        <input type="number" id="log-weight" step="0.1" placeholder="es. 72.8">
+      </div>
+      <div class="field-group">
+        <label for="log-waist">Girovita ombelico (cm) — opzionale</label>
+        <input type="number" id="log-waist" step="0.5" placeholder="es. 94.5">
+      </div>
+    </div>
+    <div class="field-group">
+      <label for="log-note">Note giornaliere (passi, carichi palestra, fame, ginocchia...)</label>
+      <input type="text" id="log-note" placeholder="es. 9.500 passi, Chest Press 40 kg, ginocchia ok">
+    </div>
+    <button class="save-btn" onclick="addDiaryEntry()">+ Salva Nota nel Diario</button>
+
+    <div class="log-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Peso / Vita</th>
+            <th>Addome & Note</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="diary-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="footer-note">
-    Imposta i tuoi 3 giorni di palestra dove preferisci: l'app adatta pasti, spuntino pre-workout e scheda.<br>
+    Tutti i dati vengono salvati in locale sul tuo dispositivo.<br>
     This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
   </div>
 </div>
@@ -460,9 +552,98 @@ function resetDay() {
   renderCurrentDay();
 }
 
+// ==========================================
+// GESTIONE DIARIO GIORNALIERO & PROGRESSI
+// ==========================================
+const BASE_WEIGHT = 73.3;
+const BASE_WAIST = 96.0;
+
+function getDiaryLogs() {
+  const raw = localStorage.getItem('reset_addome_diary');
+  if (raw) return JSON.parse(raw);
+  return [
+    { id: 1, date: 'Punto di Partenza', weight: 73.3, waist: 96.0, tension: 'Duro e teso', note: 'Misurazione iniziale BIA (167 cm)' }
+  ];
+}
+
+function saveDiaryLogs(logs) {
+  localStorage.setItem('reset_addome_diary', JSON.stringify(logs));
+}
+
+function addDiaryEntry() {
+  const dateVal = document.getElementById('log-date').value || new Date().toISOString().split('T')[0];
+  const weightVal = parseFloat(document.getElementById('log-weight').value);
+  const waistVal = parseFloat(document.getElementById('log-waist').value);
+  const tensionVal = document.getElementById('log-tension').value;
+  const noteVal = document.getElementById('log-note').value.trim();
+
+  if (isNaN(weightVal) && isNaN(waistVal) && !noteVal) {
+    alert('Inserisci almeno il peso, il girovita oppure una nota giornaliera.');
+    return;
+  }
+
+  const logs = getDiaryLogs();
+  logs.unshift({
+    id: Date.now(),
+    date: dateVal,
+    weight: isNaN(weightVal) ? null : weightVal,
+    waist: isNaN(waistVal) ? null : waistVal,
+    tension: tensionVal,
+    note: noteVal || '-'
+  });
+
+  saveDiaryLogs(logs);
+  document.getElementById('log-weight').value = '';
+  document.getElementById('log-waist').value = '';
+  document.getElementById('log-note').value = '';
+  renderDiary();
+}
+
+function deleteDiaryEntry(id) {
+  const logs = getDiaryLogs().filter(item => item.id !== id);
+  saveDiaryLogs(logs);
+  renderDiary();
+}
+
+function renderDiary() {
+  const logs = getDiaryLogs();
+  const tbody = document.getElementById('diary-tbody');
+
+  // Trova ultimo peso e ultimo girovita registrati
+  const lastWeightEntry = logs.find(l => l.weight !== null);
+  const lastWaistEntry = logs.find(l => l.waist !== null);
+
+  const curWeight = lastWeightEntry ? lastWeightEntry.weight : BASE_WEIGHT;
+  const curWaist = lastWaistEntry ? lastWaistEntry.waist : BASE_WAIST;
+  const deltaWaist = (curWaist - BASE_WAIST).toFixed(1);
+
+  document.getElementById('sum-weight').innerText = curWeight.toFixed(1).replace('.', ',') + ' kg';
+  document.getElementById('sum-waist').innerText = curWaist.toFixed(1).replace('.', ',') + ' cm';
+
+  const deltaEl = document.getElementById('sum-delta');
+  deltaEl.innerText = (deltaWaist > 0 ? '+' : '') + deltaWaist.replace('.', ',') + ' cm';
+  deltaEl.className = 'd-sum-val ' + (deltaWaist < 0 ? 'diff-pos' : (deltaWaist > 0 ? 'diff-neg' : ''));
+
+  tbody.innerHTML = logs.map(entry => {
+    const wStr = entry.weight !== null ? `${entry.weight.toFixed(1)} kg` : '-';
+    const cStr = entry.waist !== null ? `${entry.waist.toFixed(1)} cm` : '-';
+    const delBtn = entry.id === 1 ? '' : `<button class="del-btn" onclick="deleteDiaryEntry(${entry.id})">✕</button>`;
+    return `
+      <tr>
+        <td style="white-space:nowrap; font-weight:600;">${entry.date}</td>
+        <td><strong>${wStr}</strong><br><span style="color:#059669; font-weight:600;">${cStr}</span></td>
+        <td><span style="font-weight:600; color:#1e3a5f;">${entry.tension}</span><br><span style="color:#4b5563;">${entry.note}</span></td>
+        <td style="text-align:right;">${delBtn}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
 window.onload = () => {
+  document.getElementById('log-date').value = new Date().toISOString().split('T')[0];
   renderDaysBar();
   renderCurrentDay();
+  renderDiary();
 };
 </script>
 </body>
